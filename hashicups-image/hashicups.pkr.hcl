@@ -65,6 +65,18 @@ source "amazon-ebs" "hashicups_west" {
   }
 }
 
+# HCP Packer settings
+hcp_packer_registry {
+  bucket_name = "learn-packer-hcp-hashicups-image"
+  description = <<EOT
+This is an image for hashicups built on top of a golden base image.
+  EOT
+
+  bucket_labels = {
+    "hashicorp-learn" = "learn-packer-hcp-hashicups-image",
+  }
+}
+
 build {
   name = "learn-packer-hashicups"
   sources = [
@@ -102,17 +114,5 @@ build {
     inline = [
       "sudo cp /tmp/start-hashicups.sh /var/lib/cloud/scripts/per-boot/start-hashicups.sh",
     ]
-  }
-
-  # HCP Packer settings
-  hcp_packer_registry {
-    bucket_name = "learn-packer-hcp-hashicups-image"
-    description = <<EOT
-This is an image for hashicups built on top of a golden base image.
-    EOT
-
-    bucket_labels = {
-      "hashicorp-learn" = "learn-packer-hcp-hashicups-image",
-    }
   }
 }

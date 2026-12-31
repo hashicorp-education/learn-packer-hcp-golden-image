@@ -42,6 +42,19 @@ source "amazon-ebs" "base" {
   }
 }
 
+# HCP Packer settings
+hcp_packer_registry {
+  bucket_name = "learn-packer-hcp-loki-image"
+  description = <<EOT
+This is an image for loki built on top of ubuntu 20.04.
+  EOT
+
+  bucket_labels = {
+    "hashicorp-learn" = "learn-packer-hcp-loki-image",
+    "ubuntu-version"  = "20.04"
+  }
+}
+
 build {
   name = "learn-packer-loki-server"
   sources = [
@@ -80,18 +93,5 @@ build {
       "sudo cp /tmp/start-loki-grafana.sh /var/lib/cloud/scripts/per-boot/start-loki-grafana.sh",
       "rm /tmp/start-loki-grafana.sh",
     ]
-  }
-
-  # HCP Packer settings
-  hcp_packer_registry {
-    bucket_name = "learn-packer-hcp-loki-image"
-    description = <<EOT
-This is an image for loki built on top of ubuntu 20.04.
-    EOT
-
-    bucket_labels = {
-      "hashicorp-learn" = "learn-packer-hcp-loki-image",
-      "ubuntu-version"  = "20.04"
-    }
   }
 }
