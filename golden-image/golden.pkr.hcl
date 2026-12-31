@@ -68,6 +68,19 @@ source "amazon-ebs" "base_west" {
   }
 }
 
+# HCP Packer settings
+hcp_packer_registry {
+  bucket_name = "learn-packer-hcp-golden-base-image"
+  description = <<EOT
+This is a golden image base built on top of ubuntu 20.04.
+  EOT
+
+  bucket_labels = {
+    "hashicorp-learn" = "learn-packer-hcp-golden-image",
+    "ubuntu-version"  = "20.04"
+  }
+}
+
 build {
   name = "learn-packer-golden"
   sources = [
@@ -127,18 +140,5 @@ build {
   # Execute setup script
   provisioner "shell" {
     script = "setup-promtail.sh"
-  }
-
-  # HCP Packer settings
-  hcp_packer_registry {
-    bucket_name = "learn-packer-hcp-golden-base-image"
-    description = <<EOT
-This is a golden image base built on top of ubuntu 20.04.
-    EOT
-
-    bucket_labels = {
-      "hashicorp-learn" = "learn-packer-hcp-golden-image",
-      "ubuntu-version"  = "20.04"
-    }
   }
 }
